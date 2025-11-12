@@ -66,7 +66,7 @@ const getTodayDate = {
     description: "retorna a data de hoje no formato yyyy-mm-dd",
   },
   function: () => {
-    return "2025-11-12"
+    return "2025-05-01"
   }
 }
 
