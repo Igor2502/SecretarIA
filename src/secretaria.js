@@ -13,7 +13,7 @@ const allFunctions = Object.fromEntries(allDefinitions.map(def => [def.declarati
 const contents = [
   {
     role: "user",
-    parts: [{ text: "Marque um novo evento para o dia 15-09-2026 as 14:54 chamado 'festejar' com a camila e com o jorge?" }]
+    parts: [{ text: "Quais eventos tenho para hoje?" }]
   }
 ];
 
@@ -25,30 +25,36 @@ var response = await ai.models.generateContent({
   }
 });
 
-const functionCall = response.candidates[0].content.parts[0].functionCall;
+while (response.functionCalls) {
+  const functionCall = response.candidates[0].content.parts[0].functionCall;
 
-const functionToExecute = functionCall.name;
-const functionParams = functionCall.args;
+  const functionToExecute = functionCall.name;
+  const functionParams = functionCall.args;
 
-const fn = allFunctions[functionToExecute];
+  const fn = allFunctions[functionToExecute];
 
-const result = fn(functionParams);
+  const result = fn(functionParams);
 
-const functionResponse = {
-  role: "user",
-  parts: [{
-    functionResponse: {
-      name: functionToExecute,
-      response: { result: result }
+  const functionResponse = {
+    role: "user",
+    parts: [{
+      functionResponse: {
+        name: functionToExecute,
+        response: { result: result }
+      }
+    }]
+  }
+
+  contents.push(functionResponse);
+
+  response = await ai.models.generateContent({
+    model: "gemini-2.5-flash",
+    contents: contents,
+    config: {
+      tools: [{ functionDeclarations: allDeclarations }]
     }
-  }]
+  });
 }
 
-contents.push(functionResponse);
-
-response = await ai.models.generateContent({
-  model: "gemini-2.5-flash",
-  contents: contents,
-});
 
 console.log(response.candidates[0].content.parts[0]);
