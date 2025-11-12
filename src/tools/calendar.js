@@ -169,11 +169,11 @@ const reScheduleEvent = {
   }
 }
 
-const allFunctions = [
+const allDefinitions = [
   getTodayDate,
   getEvents,
   scheduleEvent,
   reScheduleEvent,
 ];
 
-export { allFunctions };
+export { allDefinitions };

@@ -65,9 +65,9 @@ const sendEmail = {
   }
 }
 
-const allFunctions = [
+const allDefinitions = [
   getEmails,
   sendEmail,
 ];
 
-export { allFunctions };
+export { allDefinitions };
